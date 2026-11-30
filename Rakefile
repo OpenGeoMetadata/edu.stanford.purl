@@ -154,7 +154,7 @@ def log_withdrawals(gone_ids, current_ids, date)
   log = if File.exist?(WITHDRAWN_FILE)
           JSON.parse(File.read(WITHDRAWN_FILE))
         else
-          { '$schema' => WITHDRAWALS_SCHEMA, 'ogm_version' => '1.0', 'withdrawn' => [] }
+          { '$schema' => WITHDRAWALS_SCHEMA, 'ogm_version' => '1.0' }
         end
   entries = log['withdrawn'].to_h { |entry| [entry['id'], entry] }
   current_ids.each { |id| entries.delete(id) }
